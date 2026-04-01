@@ -20,6 +20,7 @@ A modular, multi-purpose CLI security toolkit built in Python. pocketknife bundl
 git clone https://github.com/dotxva/pocketknife.git
 cd pocketknife
 pip install -r requirements.txt
+pip install -e .
 ```
 
 > **Windows users:** Install [Npcap](https://npcap.com/#download) for full PCAP support.
@@ -49,40 +50,40 @@ cp config.example.json config.json
 
 ### Port Scanner
 ```bash
-python main.py portscan <target> [-p PORTS] [-t THREADS]
+pocketknife portscan <target> [-p PORTS] [-t THREADS]
 
 # Examples:
-python main.py portscan scanme.nmap.org
-python main.py portscan 192.168.1.1 -p 1-65535 -t 200
-python main.py portscan 10.0.0.1 -p 80
+pocketknife portscan scanme.nmap.org
+pocketknife portscan 192.168.1.1 -p 1-65535 -t 200
+pocketknife portscan 10.0.0.1 -p 80
 ```
 
 ### File Analyzer
 ```bash
-python main.py fileanalyze <filepath> [--vt] [--api-key KEY]
+pocketknife fileanalyze <filepath> [--vt] [--api-key KEY]
 
 # Examples:
-python main.py fileanalyze suspicious.exe
-python main.py fileanalyze malware.pdf --vt
-python main.py fileanalyze document.docx --vt --api-key YOUR_KEY
+pocketknife fileanalyze suspicious.exe
+pocketknife fileanalyze malware.pdf --vt
+pocketknife fileanalyze document.docx --vt --api-key YOUR_KEY
 ```
 
 ### PCAP Analyzer
 ```bash
-python main.py pcapanalyze <filepath>
+pocketknife pcapanalyze <filepath>
 
 # Examples:
-python main.py pcapanalyze capture.pcap
-python main.py pcapanalyze network_traffic.pcap
+pocketknife pcapanalyze capture.pcap
+pocketknife pcapanalyze network_traffic.pcap
 ```
 
 ### Log Analyzer
 ```bash
-python main.py loganalyze <filepath> [--type auth|web]
+pocketknife loganalyze <filepath> [--type auth|web]
 
 # Examples:
-python main.py loganalyze /var/log/auth.log --type auth
-python main.py loganalyze access.log --type web
+pocketknife loganalyze /var/log/auth.log --type auth
+pocketknife loganalyze access.log --type web
 ```
 
 
