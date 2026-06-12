@@ -1,5 +1,6 @@
 from rich.console import Console
 from rich.table import Table
+from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, TaskProgressColumn, TimeElapsedColumn
 from concurrent.futures import ThreadPoolExecutor
 import threading
 from socket import socket, AF_INET, SOCK_STREAM
@@ -25,7 +26,7 @@ def grab_banner(sock):
         return "N/A"
     
 
-def scan_port(host,port,results,lock):
+def scan_port(host,port,results,lock, progressbar, task_id):
     sock = socket(AF_INET, SOCK_STREAM)
     sock.settimeout(0.5)
     result = sock.connect_ex((host, port))
@@ -34,18 +35,23 @@ def scan_port(host,port,results,lock):
         with lock:
             results.append((port, "OPEN", banner))
     sock.close()
+    progressbar.advance(task_id)
 
 
 def run(args):
     console.print(f"[yellow]Starting scan on {args.target}[/yellow]")
+    
 
     host = args.target
     ports = parse_ports(args.ports)
     results = []
     lock = threading.Lock()
-    with ThreadPoolExecutor(max_workers=args.threads) as executor:
-        for port in ports:
-            executor.submit(scan_port, host, port, results, lock)
+    with Progress(SpinnerColumn(), TextColumn("{task.description}"), BarColumn(), TaskProgressColumn(), TimeElapsedColumn()) as progressbar:
+        task_id = progressbar.add_task("Scanning...", total=len(ports))
+
+        with ThreadPoolExecutor(max_workers=args.threads) as executor:
+            for port in ports:
+                executor.submit(scan_port, host, port, results, lock, progressbar, task_id)
 
     sorted_result = sorted(results)
 
