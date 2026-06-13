@@ -56,6 +56,8 @@ pocketknife portscan <target> [-p PORTS] [-t THREADS]
 pocketknife portscan scanme.nmap.org
 pocketknife portscan 192.168.1.1 -p 1-65535 -t 200
 pocketknife portscan 10.0.0.1 -p 80
+pocketknife portscan scanme.nmap.org --output results.csv --format csv
+pocketknife portscan scanme.nmap.org --output results.json
 ```
 
 ### File Analyzer
@@ -66,6 +68,7 @@ pocketknife fileanalyze <filepath> [--vt] [--api-key KEY]
 pocketknife fileanalyze suspicious.exe
 pocketknife fileanalyze malware.pdf --vt
 pocketknife fileanalyze document.docx --vt --api-key YOUR_KEY
+pocketknife fileanalyze suspicious.exe --output results.json
 ```
 
 ### PCAP Analyzer
