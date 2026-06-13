@@ -87,3 +87,12 @@ def run(args):
         console.print(credential_table)
     else:
         console.print("[green]No cleartext credentials detected.[/green]")
+
+    if args.output:
+        output_data = {
+        "dns_queries": [{"src": src, "domain": domain} for src, domain in dns_queries],
+        "http_requests": http_requests,
+        "credentials": [{"src": src, "payload": payload} for src, payload in credentials]
+        }
+        from modules.output import save_output
+        save_output(output_data, args.output, args.format)

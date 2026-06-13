@@ -36,20 +36,28 @@ def main():
     portscanner_parser.add_argument("target", help="Target IP or hostname")
     portscanner_parser.add_argument("-p", "--ports", default="1-1024", help="Range of ports to scan (default = 1-1024)")
     portscanner_parser.add_argument("-t", "--threads", type=int, default=100, help="Number of threads (default = 100)")
+    portscanner_parser.add_argument("--output", help="Save results to a file")
+    portscanner_parser.add_argument("--format", choices=["json", "csv"], default="json", help="Output format (default: json)")
 
     fa_parser = subparsers.add_parser("fileanalyze", help="Analyze a file.")
     fa_parser.add_argument("filepath", help="Path to the file to analyze")
     fa_parser.add_argument("--vt", action="store_true",
                            help="Query VirusTotal for the file hash")
     fa_parser.add_argument("--api-key", help="Your VirusTotal API key")
+    fa_parser.add_argument("--output", help="Save results to a file")
+    fa_parser.add_argument("--format", choices=["json", "csv"], default="json", help="Output format (default: json)")
 
     pc_parser = subparsers.add_parser("pcapanalyze", help="Analyze a .pcap file for suspicious traffic")
     pc_parser.add_argument("filepath", help="Path to the .pcap file")
+    pc_parser.add_argument("--output", help="Save results to a file")
+    pc_parser.add_argument("--format", choices=["json", "csv"], default="json", help="Output format (default: json)")
 
     la_parser = subparsers.add_parser("loganalyze", help="Analyze logs for threats")
     la_parser.add_argument("filepath", help="Path to the log file")
     la_parser.add_argument("--type", choices=["auth", "web"], default="auth",
                            help="Log type: auth (default) or web")
+    la_parser.add_argument("--output", help="Save results to a file")
+    la_parser.add_argument("--format", choices=["json", "csv"], default="json", help="Output format (default: json)")
     
     args = parser.parse_args()
 

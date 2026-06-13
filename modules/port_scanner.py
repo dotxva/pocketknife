@@ -68,3 +68,7 @@ def run(args):
         table.add_row(str(port), status, banner)
 
     console.print(table)
+    if args.output:
+        output_data = [{"port": port, "status":status, "banner":banner} for port,status,banner in sorted_result]
+        from modules.output import save_output
+        save_output(output_data, args.output, args.format)

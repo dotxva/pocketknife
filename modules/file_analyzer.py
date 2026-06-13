@@ -123,3 +123,15 @@ def run(args):
         else:
             console.print(f"[green]0/{result['total']} engines flagged this file as malicious.[/green]")
 
+    if args.output:
+        output_data = {
+            "file": args.filepath,
+            "size": file_size,
+            "type": file_type,
+            "md5": hashes["md5"],
+            "sha1": hashes["sha1"],
+            "sha256": hashes["sha256"]
+        }
+        from modules.output import save_output
+        save_output(output_data, args.output, args.format)
+

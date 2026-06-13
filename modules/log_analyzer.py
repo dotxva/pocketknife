@@ -94,6 +94,13 @@ def run(args):
             for ip, username in success:
                 table.add_row(ip,username)
             console.print(table)
+        if args.output:
+            output_data = {
+            "failed_logins": [{"ip": ip, "count": count} for ip, count in failed.items()],
+            "successful_logins": [{"ip": ip, "username": username} for ip, username in success]
+            }
+            from modules.output import save_output
+            save_output(output_data, args.output, args.format)
 
     if args.type == "web":
         suspicious = parse_web_log(lines)
@@ -110,5 +117,13 @@ def run(args):
             for ip,request,reason in suspicious:
                 web_table.add_row(ip,request,reason)
             console.print(web_table)
+        if args.output:
+            output_data = {
+            "suspicious": [{"ip": ip, "request": request, "reason": reason} for ip, request, reason in suspicious]
+            }
+            from modules.output import save_output
+            save_output(output_data, args.output, args.format)
+
+    
 
 
